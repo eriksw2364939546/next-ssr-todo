@@ -1,0 +1,70 @@
+.todos-page {
+  padding: 100px 0;
+
+  .todos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+
+    h1 {
+      font-size: 32px;
+      color: #ffffff;
+      margin: 0;
+    }
+  }
+
+  .todos-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+
+
+    button {
+      padding: 10px 5px;
+      width: 120px;
+      height: 35px;
+      border: 2px solid #e0e0e0;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+      font-weight: 500;
+
+      &:hover {
+        border-color: #667eea;
+      }
+
+      &.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-color: transparent;
+      }
+    }
+  }
+
+  .todos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+
+    p {
+      font-size: 18px;
+      color: #bdbdbd;
+    }
+  }
+}
+@media all and (max-width: 470px){
+  .todos-page .todos-header{
+    flex-direction: column;
+    gap: 15px;
+  }
+}

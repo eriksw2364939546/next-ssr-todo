@@ -1,0 +1,93 @@
+.main-header {
+    height: 45px;
+    background: rgb(21, 0, 68);
+    line-height: 40px;
+    box-shadow: 1px 1px 3px black;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .header-elements {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+    }
+
+    .header__logo a {
+        color: goldenrod;
+        font-size: 35px;
+        text-decoration: none;
+    }
+
+    .header-item {
+        .nav__links.row {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+
+            a {
+                color: white;
+                font-size: 25px;
+                text-decoration: none;
+                transition: all 0.3s ease;
+
+                &:hover {
+                    color: goldenrod;
+                }
+
+                &.profile-btn {
+                    background: linear-gradient(135deg, goldenrod 0%, #ffd700 100%);
+                    color: rgb(21, 0, 68);
+                    height: 30px;
+                    padding: 8px 10px;
+                    border-radius: 8px;
+                    font-weight: 600;
+                    font-size: 20px;
+                    line-height: 12px;
+
+                    &:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 5px 15px rgba(218, 165, 32, 0.4);
+                        color: rgb(21, 0, 68);
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        height: auto;
+        padding: 10px 0;
+
+        .header-elements {
+            // flex-direction: column;
+            gap: 15px;
+        }
+
+        .header__logo a {
+            font-size: 24px;
+        }
+
+        .header-item {
+            .nav__links.row {
+                gap: 20px;
+
+                a {
+                    font-size: 18px;
+
+                    &.profile-btn {
+                        font-size: 16px;
+                        padding: 6px 16px;
+                        line-height: 18px;
+                    }
+                }
+            }
+        }
+    }
+}

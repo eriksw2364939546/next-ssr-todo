@@ -1,0 +1,249 @@
+.todo-item {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  border-left: 4px solid #667eea;
+
+  &.pending {
+    border-left-color: #ffa726;
+  }
+
+  &.in_progress {
+    border-left-color: #42a5f5;
+  }
+
+  &.completed {
+    border-left-color: #66bb6a;
+  }
+
+  &.loading {
+    opacity: 0.6;
+  }
+
+  .todo-content {
+    flex: 1;
+    min-width: 0; // ✅ Добавлено: позволяет flex-элементу сжиматься
+    margin-right: 20px; // ✅ Добавлено: отступ от кнопок
+
+    h3 {
+      margin: 0 0 10px 0;
+      color: #333;
+      font-size: 18px;
+      word-wrap: break-word; // ✅ Добавлено
+      overflow-wrap: break-word; // ✅ Добавлено
+    }
+
+    p {
+      margin: 0 0 10px 0;
+      color: #666;
+      font-size: 14px;
+      word-wrap: break-word; // ✅ Добавлено
+      overflow-wrap: break-word; // ✅ Добавлено
+    }
+
+    .todo-date {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .edit-form {
+      width: 100%;
+      
+      .edit-input,
+      .edit-textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        transition: border-color 0.3s ease;
+        box-sizing: border-box; // ✅ Добавлено
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+          background: #f5f5f5;
+        }
+
+        &:focus {
+          outline: none;
+          border-color: #667eea;
+        }
+      }
+
+      .edit-input {
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .edit-textarea {
+        resize: vertical;
+        min-height: 60px;
+      }
+
+      .edit-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+
+        button {
+          padding: 8px 16px;
+          border: none;
+          border-radius: 8px;
+          cursor: pointer;
+          font-size: 14px;
+          font-weight: 600;
+          transition: all 0.3s ease;
+
+          &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+          }
+        }
+
+        .save-btn {
+          background: #66bb6a;
+          color: white;
+
+          &:hover:not(:disabled) {
+            background: #4caf50;
+            transform: translateY(-1px);
+          }
+        }
+
+        .cancel-btn {
+          background: #757575;
+          color: white;
+
+          &:hover:not(:disabled) {
+            background: #616161;
+            transform: translateY(-1px);
+          }
+        }
+      }
+    }
+  }
+
+  .todo-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-shrink: 0; // ✅ Добавлено: кнопки не сжимаются
+
+    .status-select {
+      padding: 8px 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+
+      &:hover:not(:disabled) {
+        border-color: #667eea;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    .edit-btn {
+      padding: 8px 16px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      white-space: nowrap; // ✅ Добавлено: текст кнопки не переносится
+
+      &:hover:not(:disabled) {
+        background: #5568d3;
+        transform: translateY(-1px);
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    .delete-btn {
+      padding: 8px 16px;
+      background: #f44336;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      white-space: nowrap; // ✅ Добавлено
+
+      &:hover:not(:disabled) {
+        background: #d32f2f;
+        transform: translateY(-1px);
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+@media all and (max-width: 970px){
+ .todo-item{
+    flex-direction: column;
+  }
+.todo-actions{
+  margin-top: 10px;
+}
+
+}
+
+@media all and (max-width: 470px){
+ .todo-item{
+  width: 300px;
+  padding: 10px;
+ }
+.todo-item .todo-actions .status-select {
+  width: 65px;
+  padding: 3px 0;
+  font-size: 13px;
+ }
+
+ .todo-item .todo-actions .edit-btn {
+  width: 65px;
+  padding: 5px 0;
+  font-size: 13px;
+  font-weight: 300;
+ }
+ .todo-item .todo-actions .delete-btn {
+  width: 65px;
+  padding: 5px 0;
+  font-size: 13px;
+  font-weight: 300;
+ }
+ .todos-page .todos-filters {
+   flex-wrap: nowrap;
+   flex-direction: column;
+ }
+
+}
+
+@media all and (max-width: 350px){
+
+   .todo-item{
+  width: 250px;
+ }
+}

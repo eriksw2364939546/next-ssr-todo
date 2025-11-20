@@ -1,0 +1,51 @@
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: url("../../../public/assets/image/dashboard-back.jpg") no-repeat center center;
+  background-size: cover;
+
+  // Ключевые свойства для sticky
+  align-items: flex-start;
+  position: relative;
+
+  .dashboard-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    // Отступы для сайдбара
+    margin-left: 250px;
+    transition: margin-left 0.3s ease;
+
+    &.sidebar-closed {
+      margin-left: 70px;
+    }
+  }
+
+  .dashboard-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto; // Создаем область прокрутки
+    min-height: calc(100vh - 80px); // Минус высота хедера
+  }
+}
+
+// Медиа-запросы
+@media (max-width: 768px) {
+  .dashboard-layout {
+    .dashboard-main {
+      margin-left: 0;
+    }
+  }
+}
+
+@media (max-width: 450px) {
+  .dashboard-layout {
+    .dashboard-main {
+      &.sidebar-closed {
+        margin-left: 40px;
+      }
+    }
+  }
+}
